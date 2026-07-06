@@ -1,143 +1,96 @@
-import {
-  FaEnvelope,
-  FaPhoneAlt,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaEnvelope, FaPhoneAlt, FaExternalLinkAlt } from "react-icons/fa";
 
-function Hireme({ isOpen }) {
-  if (!isOpen) return null;
+const CHANNELS = [
+  {
+    href: "mailto:vishalbharath566@gmail.com",
+    iconBg: "bg-rose-500/12",
+    iconColor: "text-rose-500",
+    borderHover: "hover:border-rose-500/40 hover:shadow-rose-500/10",
+    label: "EMAIL ME",
+    value: "vishalbharath566@gmail.com",
+    icon: <FaEnvelope />,
+  },
+  {
+    href: "https://wa.me/919345400025",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    iconBg: "bg-green-500/12",
+    iconColor: "text-green-400",
+    borderHover: "hover:border-green-500/40 hover:shadow-green-500/10",
+    label: "CALL / WHATSAPP",
+    value: "+91 9345400025",
+    icon: <FaPhoneAlt />,
+  },
+];
 
+export default function Hireme({ isOpen }) {
   return (
-    <div className="fixed inset-0 z-50 pointer-events-none">
-
-      {/* Popup */}
-
-           <div
-              className="
-                absolute
-                top-24
-                right-8
-                w-[360px]
-                rounded-[24px]
-                bg-[#1C1C21]
-                border
-                border-[#2C2C33]
-                shadow-[0_30px_80px_rgba(0,0,0,.45)]
-                p-6
-                pointer-events-auto 
-              "
-            >
-
-        {/* Heading */}
-
-                            <h2 className="text-[18px] font-bold text-white leading-tight">
-                  Let's create something epic!
-                </h2>
-
-                <p className="mt-2 text-[15px] text-gray-400">
-                  Reach out directly through any channel.
-                </p>
-
-                <div className="h-px bg-[#2B2B31] mt-6 mb-5" />
-
-        {/* Email */}
-
-        <a
-          href="mailto:vishalbharath566@gmail.com"
-          className="
-            flex
-            items-center
-            justify-between
-            bg-[#242429]
-            border
-            border-[#303036]
-            rounded-[18px]
-                        px-4
-                        py-3.5
-            hover:border-pink-500
-            transition-all
-            duration-300 
-          "
-        >
-          <div className="flex items-center gap-4">
-
-            <div className="h-12 w-12 rounded-xl bg-pink-500/15 flex items-center justify-center">
-
-              <FaEnvelope className="text-pink-500 text-xl" />
-
+    <div className="fixed inset-0 z-[2000] pointer-events-none">
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0,   scale: 1     }}
+            exit={{   opacity: 0, y: -10, scale: 0.95   }}
+            transition={{ duration: 0.28, ease: [0.34, 1.4, 0.64, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="absolute top-[76px] right-3 sm:right-7
+              w-[min(360px,calc(100vw-24px))]
+              bg-[#090e1c]/97 backdrop-blur-2xl
+              border border-cyan-500/15
+              rounded-[20px] p-6
+              shadow-[0_25px_60px_rgba(0,0,0,0.65),0_0_40px_rgba(34,211,238,0.04)]
+              pointer-events-auto"
+          >
+            {/* Available badge */}
+            <div className="inline-flex items-center gap-2 bg-cyan-400/8 border border-cyan-400/20 rounded-full px-3 py-1.5 mb-4">
+              <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0 animate-pulse" />
+              <span className="text-[0.65rem] font-bold text-green-300 tracking-widest">AVAILABLE</span>
             </div>
 
-            <div className="min-w-0">
+            <h2 className="font-[Space_Grotesk] font-extrabold text-[1.1rem] text-slate-100 leading-snug mb-1">
+              Let's build something epic!
+            </h2>
+            <p className="text-slate-500 text-[0.82rem] mb-5 leading-relaxed">
+              Reach out through any channel below.
+            </p>
 
-              <p className="text-xs uppercase tracking-wider text-gray-400 font-semibold">
-                EMAIL ME
-              </p>
+            <div className="h-px bg-cyan-500/8 mb-5" />
 
-              <p className="text-[12px] text-white font-semibold truncate max-w-[170px]">
-                vishalbharath566@gmail.com
-              </p>
-
+            {/* Channels */}
+            <div className="flex flex-col gap-3">
+              {CHANNELS.map(({ href, target, rel, iconBg, iconColor, borderHover, label, value, icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={target}
+                  rel={rel}
+                  className={`flex items-center justify-between px-4 py-3.5 rounded-2xl
+                    bg-slate-800/50 border border-slate-700/50
+                    hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 no-underline
+                    ${borderHover}`}
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className={`w-11 h-11 rounded-xl ${iconBg} flex items-center justify-center ${iconColor} text-lg flex-shrink-0`}>
+                      {icon}
+                    </div>
+                    <div>
+                      <p className="font-[Space_Grotesk] text-[0.62rem] font-bold tracking-[0.12em] text-slate-600 mb-0.5">
+                        {label}
+                      </p>
+                      <p className="text-[0.82rem] font-semibold text-slate-200 truncate max-w-[170px]">
+                        {value}
+                      </p>
+                    </div>
+                  </div>
+                  <FaExternalLinkAlt className="text-slate-600 text-[0.7rem] flex-shrink-0" />
+                </a>
+              ))}
             </div>
-
-          </div>
-
-          <FaExternalLinkAlt className="text-gray-400 text-sm" />
-
-        </a>
-
-        {/* Phone */}
-
-        <a
-          href="https://wa.me/919345400025"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="
-             mt-3
-            flex
-            items-center
-            justify-between
-            bg-[#242429]
-            border
-            border-[#303036]
-                                
-                    rounded-[18px]
-                    px-4
-                    py-3.5
-            hover:border-green-500
-            transition-all
-            duration-300
-          "
-        >
-          <div className="flex items-center gap-3">
-
-            <div className="h-11 w-11 rounded-xl bg-green-500/15 flex items-center justify-center">
-
-              <FaPhoneAlt className="text-green-500 text-xl" />
-
-            </div>
-
-            <div>
-
-              <p className="text-xs uppercase tracking-wider text-gray-400 font-semibold">
-                CALL / WA
-              </p>
-
-              <p className="text-[12px] text-white font-semibold">
-                +91 9345400025
-              </p>
-
-            </div>
-
-          </div>
-
-          <FaExternalLinkAlt className="text-gray-400 text-sm" />
-
-        </a>
-
-             </div>
-
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
-
-export default Hireme;

@@ -1,149 +1,166 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { skillsData } from "../data/skillsData";
 
-function Skills() {
-  const [activeCategory, setActiveCategory] = useState("Frontend");
+const CATEGORY_COLORS = {
+  Frontend: { pill: "from-cyan-400 to-blue-500",   glow: "shadow-cyan-500/20",  dot: "bg-cyan-400"   },
+  Backend:  { pill: "from-violet-400 to-purple-600",glow: "shadow-violet-500/20",dot: "bg-violet-400" },
+  Database: { pill: "from-emerald-400 to-teal-500", glow: "shadow-emerald-500/20",dot: "bg-emerald-400"},
+  Tools:    { pill: "from-amber-400 to-orange-500", glow: "shadow-amber-500/20", dot: "bg-amber-400"  },
+  Learning: { pill: "from-pink-400 to-rose-500",    glow: "shadow-pink-500/20",  dot: "bg-pink-400"   },
+};
+
+const cardContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.07 } },
+};
+const cardItem = {
+  hidden: { opacity: 0, scale: 0.85, y: 14 },
+  show:   { opacity: 1, scale: 1,    y: 0,  transition: { duration: 0.35, ease: "easeOut" } },
+};
+
+export default function Skills() {
+  const [active, setActive] = useState("Frontend");
+  const [animKey, setAnimKey] = useState(0);
+  const headingRef = useRef(null);
+  const inView = useInView(headingRef, { once: true, margin: "-80px" });
 
   const categories = Object.keys(skillsData);
+  const colors = CATEGORY_COLORS[active] || CATEGORY_COLORS.Frontend;
+
+  const handleCategory = (cat) => {
+    if (cat === active) return;
+    setActive(cat);
+    setAnimKey((k) => k + 1);
+  };
 
   return (
-   <section
+    <section
   id="skills"
-  className="
-    min-h-screen
-    bg-[#0A0F1E]
-    text-white
-    flex
-    items-center
-    justify-center
-    px-12
-    py-24
-  "
+  className="min-h-screen relative bg-gradient-to-b from-[#0A0F1E] to-[#080d1a] py-24 px-4 sm:px-8 lg:px-16 overflow-hidden flex flex-col items-center justify-center"
 >
-  
+      {/* Ambient blob */}
+      <div className="absolute right-[5%]  w-[40vw] max-w-[450px] aspect-square rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.06)_0%,transparent_70%)] pointer-events-none transition-all duration-700" />
 
-  
-      {/* Outer Container */}
-     <div
-  className="
-    max-w-6xl w-full
-    h-120
-    mx-auto
-    border
-    border-[#1E3A47]
-    rounded-3xl
-    bg-[#0E2B35]
-    px-10
-    py-10
-    lg:px-12
-    lg:py-12
-  "
->
-  
-        <div className="grid lg:grid-cols-[2fr_1fr]  gap-15 m-4 ">
 
-          {/* LEFT */}
+        <div className="w-full max-w-[1200px] mx-auto px-4">
 
-          <div className="flex flex-col ">
+        {/* ── Heading ── */}
+        <motion.div
+          ref={headingRef}
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <p className="font-[Space_Grotesk] text-[0.7rem] font-semibold tracking-[0.22em] text-cyan-400 mb-3 top-">WHAT I KNOW</p>
+          <h2 className="font-[Space_Grotesk] font-extrabold text-[clamp(2rem,6vw,3.8rem)] tracking-tight text-slate-100">My Skills</h2>
+          <div className="w-14 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mt-4" />
+        </motion.div>
 
-  <h2 className="text-4xl font-bold text-center ">
-    {activeCategory} Skills
-  </h2>
+        {/* ── Category Pills ── */}
+        <div className="flex flex-wrap justify-center gap-3 mb-10 ">
+          {categories.map((cat) => {
+            const isActive = cat === active;
+            const c = CATEGORY_COLORS[cat];
+            return (
+              <button
+                key={cat}
+                onClick={() => handleCategory(cat)}
+                className={`px-5 py-2.5 rounded-full font-[Space_Grotesk] font-semibold text-sm transition-all duration-250 cursor-pointer
+                  ${isActive
+                    ? `bg-gradient-to-r ${c.pill} text-[#0A0F1E] scale-105 shadow-lg ${c.glow}`
+                    : "bg-slate-800/60 border border-cyan-500/15 text-slate-500 hover:text-slate-200 hover:border-cyan-500/40"
+                  }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
 
-  {/* Space between heading and cards */}
-  <div className="h-10"></div>
+        {/* ── Skills Grid Card ── */}
+        <div className="glass rounded-3xl  p-8 sm:p-10 flex flex-col justify-between">
 
-  <div className="grid grid-cols-2 gap-10">
+  <AnimatePresence mode="wait">
+    <motion.div
+      key={animKey}
+      variants={cardContainer}
+      initial="hidden"
+      animate="show"
+      className="
+        grid
+        grid-cols-2
+        sm:grid-cols-3
+        md:grid-cols-4
+        lg:grid-cols-5
+        gap-6
+        place-items-center
+      "
+    >
+      {skillsData[active].map((skill) => (
+        <motion.div
+          key={skill.name}
+          variants={cardItem}
+          className="
+            group
+            w-full
+            max-w-[210px]
+            min-h-[170px]
+            bg-[#0a0f1e]/70
+            border
+            border-cyan-500/10
+            rounded-2xl
+            p-5
+            flex
+            flex-col
+            items-center
+            justify-center
+            gap-3
+            cursor-default
+            transition-all
+            duration-300
+            hover:-translate-y-2
+            hover:border-cyan-400/40
+            hover:bg-cyan-400/5
+            hover:shadow-xl
+            hover:shadow-cyan-500/10
+          "
+        >
+          {/* Icon */}
+          <span className="text-[2.3rem] leading-none transition-transform duration-300 group-hover:scale-110">
+            {skill.icon}
+          </span>
 
-    {skillsData[activeCategory].map((skill) => (
+          {/* Skill Name */}
+          <h3 className="font-[Space_Grotesk] font-semibold text-base text-slate-100 text-center leading-tight">
+            {skill.name}
+          </h3>
 
-                <div
-                  key={skill.name}
-                  className="
-                    h-20 
-                    bg-[#1A4C5D]
-                    rounded-xl
-                    flex
-                    flex-col
-                    justify-center
-                    items-center
-                    shadow-lg
-                    border
-                    border-[#285B6D]
-                    transition-all
-                    duration-300
-                    hover:scale-[1.03]
-                    hover:border-cyan-400
-                    hover:shadow-cyan-500/20
-                    
-                    
-                  "
-                >
+          {/* Description */}
+          {skill.desc && (
+            <p className="text-slate-500 text-xs text-center leading-relaxed group-hover:text-slate-400 transition-colors">
+              {skill.desc}
+            </p>
+          )}
+        </motion.div>
+      ))}
+    </motion.div>
+  </AnimatePresence>
 
-                  <div className="text-xl mb-4">
-                    {skill.icon}
-                  </div>
-
-                  <h3 className="text-2xl font-medium">
-                    {skill.name}
-                  </h3>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          </div>
-
-          {/* RIGHT */}
-
-          {/* RIGHT */}
-
-<div className="flex flex-col">
-
-  <h2 className="text-4xl font-bold text-center">
-    Choose Category
-  </h2>
-
-  {/* Space between heading and buttons */}
-  <div className="h-10"></div>
-
-  <div className="flex flex-col gap-10">
-
-    {categories.map((category) => (
-
-      <button
-        key={category}
-        onClick={() => setActiveCategory(category)}
-        className={`
-          py-4
-          rounded-xl
-          text-lg
-          font-semibold
-          transition-all
-          duration-300
-
-          ${
-            activeCategory === category
-              ? "bg-cyan-400 text-white shadow-lg"
-              : "bg-[#165367] hover:bg-[#1C667D] text-gray-200"
-          }
-        `}
-      >
-        {category}
-      </button>
-
-    ))}
-
+  {/* Count Label */}
+  <div className="pt-10">
+    <p className="text-center text-sm text-slate-500 font-medium">
+      Showing{" "}
+      <span className="text-cyan-400 font-bold">
+        {skillsData[active].length}
+      </span>{" "}
+      {active} skills
+    </p>
   </div>
 
 </div>
-
-        </div>
       </div>
     </section>
   );
 }
-
-export default Skills;

@@ -8,17 +8,13 @@ import Footer from "./components/Footer";
 
 function App() {
   return (
-    <div className="bg-[#0A0F1E] text-white">
+    <div style={{ background: "#0A0F1E", color: "#f1f5f9", minHeight: "100vh" }}>
       <Navbar />
-       <Hero />
+      <Hero />
       <About />
-      
       <Skills />
-      
       <Projects />
-      
       <Contact />
-     
       <Footer />
     </div>
   );

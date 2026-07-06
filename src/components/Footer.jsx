@@ -1,175 +1,107 @@
-import {
-  FaGithub,
-  FaLinkedin,
-  FaInstagram,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaMapMarkerAlt,
-  FaChevronUp,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaChevronUp, FaHeart } from "react-icons/fa";
 
-function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior:"instant",
-    });
-  };
+const NAV = [
+  { label: "Home",     href: "#home"     },
+  { label: "About",    href: "#about"    },
+  { label: "Skills",   href: "#skills"   },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact",  href: "#contact"  },
+];
 
+const SOCIAL = [
+  { href: "https://www.linkedin.com/in/bharath-vishal/",  icon: <FaLinkedin />,  hoverColor: "hover:text-sky-400  hover:border-sky-400/40"  },
+  { href: "https://www.instagram.com/vishalbharath_68/",  icon: <FaInstagram />, hoverColor: "hover:text-pink-400 hover:border-pink-400/40" },
+  { href: "https://github.com/Nbharathvishal",             icon: <FaGithub />,    hoverColor: "hover:text-slate-200 hover:border-slate-400/40"},
+];
+
+const CONTACT_INFO = [
+  { icon: <FaMapMarkerAlt />, text: "Sathyamangalam, Tamil Nadu" },
+  { icon: <FaEnvelope />,     text: "vishalbharath566@gmail.com" },
+  { icon: <FaPhoneAlt />,     text: "+91 9345400025"             },
+];
+
+export default function Footer() {
   return (
-    <footer className="bg-[#163845] border-t border-cyan-900 text-white relative">
+    <footer className="relative bg-gradient-to-b from-[#0A0F1E] to-[#060b16] border-t border-cyan-500/10 flex flex-col items-center w-full">
 
-      <div className="h-50 mx-auto px-8 py-14">
+      {/* ── Main grid ── */}
+      <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-8 lg:px-16 py-14 sm:py-20
+        grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16">
 
-        <div className="grid md:grid-cols-3 gap-16">
-
-          {/* Left */}
-
-          <div>
-
-            <h2 className="inline-block bg-cyan-300 px-3 py-1 text-3xl font-bold  ">
-              Bharath's Portfolio
-            </h2>
-
-            <p className="mt-8 text-gray-300 leading-8 text-lg">
-              Passionate Full Stack Developer building scalable web
-              applications using Java, Spring Boot, React and modern web
-              technologies.
-            </p>
-
-            <div className="flex gap-3 mt-8 text-gray-300">
-
+        {/* Brand */}
+        <div>
+          <a href="#home" className="font-[Space_Grotesk] font-extrabold text-xl tracking-tight text-slate-100 no-underline block mb-4">
+            Bharath Vishal<span className="text-cyan-400">.DEV</span>
+          </a>
+          <p className="text-slate-500 text-sm leading-[1.85] mb-6">
+            Passionate Full Stack Developer building scalable web applications using
+            Java, Spring Boot, React and modern web technologies.
+          </p>
+          <div className="flex gap-3">
+            {SOCIAL.map(({ href, icon, hoverColor }, i) => (
               <a
-                href="https://www.linkedin.com/in/bharath-vishal/"
+                key={i}
+                href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-3xl hover:text-cyan-400 transition"
+                className={`w-10 h-10 rounded-xl bg-slate-800/60 border border-cyan-500/10 flex items-center justify-center
+                  text-slate-500 text-base hover:-translate-y-1 hover:shadow-lg transition-all duration-200 ${hoverColor}`}
               >
-                <FaLinkedin />
+                {icon}
               </a>
-
-              <a
-                href="https://www.instagram.com/vishalbharath_68/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-3xl hover:text-cyan-400 transition"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="https://github.com/Nbharathvishal"
-                target="_blank"
-                rel="noreferrer"
-                className="text-3xl hover:text-cyan-400 transition"
-              >
-                <FaGithub />
-              </a>
-
-            </div>
-
+            ))}
           </div>
-
-          {/* Links */}
-
-          <div>
-
-            <h3 className="text-4xl font-bold text-cyan-400 mb-8">
-              Links
-            </h3>
-
-            <div className="grid grid-cols-2 gap-y-5 text-lg">
-
-              <a href="#home" className="hover:text-cyan-400 transition">
-                Home
-              </a>
-
-              <a href="#about" className="hover:text-cyan-400 transition">
-                About
-              </a>
-
-              <a href="#projects" className="hover:text-cyan-400 transition">
-                Projects
-              </a>
-
-              <a href="#skills" className="hover:text-cyan-400 transition">
-                Skills
-              </a>
-
-              <a href="#contact" className="hover:text-cyan-400 transition">
-                Contact
-              </a>
-
-            </div>
-
-          </div>
-
-          {/* Contact */}
-
-          <div>
-
-            <h3 className="text-4xl font-bold text-cyan-400 mb-8">
-              Contact
-            </h3>
-
-            <div className="space-y-6 text-lg text-gray-300">
-
-              <div className="flex items-center gap-4">
-                <FaMapMarkerAlt className="text-cyan-400" />
-                Sathyamangalam, Tamil Nadu
-              </div>
-
-              <div className="flex items-center gap-4">
-                <FaEnvelope className="text-cyan-400" />
-               vishalbharath566@gmail.com
-              </div>
-
-              <div className="flex items-center gap-4">
-                <FaPhoneAlt className="text-cyan-400" />
-                +91 9345400025
-              </div>
-
-            </div>
-
-          </div>
-
         </div>
 
+        {/* Quick Links */}
+        <div>
+          <h3 className="font-[Space_Grotesk] text-[0.7rem] font-bold tracking-[0.18em] text-cyan-400 mb-5">QUICK LINKS</h3>
+          <div className="flex flex-col gap-3">
+            {NAV.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                className="text-slate-500 text-sm font-medium hover:text-cyan-400 hover:translate-x-1 transition-all duration-200 no-underline inline-block"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Contact Info */}
+        <div>
+          <h3 className="font-[Space_Grotesk] text-[0.7rem] font-bold tracking-[0.18em] text-cyan-400 mb-5">CONTACT</h3>
+          <div className="flex flex-col gap-4">
+            {CONTACT_INFO.map(({ icon, text }, i) => (
+              <div key={i} className="flex items-start gap-3 text-slate-500 text-sm">
+                <span className="text-cyan-400 mt-0.5 flex-shrink-0">{icon}</span>
+                {text}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Bottom */}
+      {/* ── Bottom bar ── */}
+      <div className="border-t border-cyan-500/8 px-4 sm:px-8 py-5 flex items-center justify-center relative w-full max-w-[1200px]">
+        <p className="text-slate-600 text-xs sm:text-sm flex flex-wrap items-center gap-1.5 justify-center text-center">
+          © {new Date().getFullYear()} Bharath Vishal. All rights reserved. Built with
+          <FaHeart className="text-pink-500 text-xs" />
+          and React.
+        </p>
 
-      <div className="border-t border-cyan-900 py-6 text-center text-xl font-semibold text-gray-300">
-
-        © {new Date().getFullYear()} Bharath Vishal. All Rights Reserved.
-
+        {/* Scroll to top */}
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll to top"
+          className="absolute right-4 sm:right-8 w-10 h-10 rounded-xl glass border-slate-700/40 text-slate-500 flex items-center justify-center
+            hover:gradient-btn hover:text-[#0A0F1E] hover:border-transparent hover:-translate-y-1
+            hover:shadow-[0_8px_20px_rgba(34,211,238,0.3)] transition-all duration-200 cursor-pointer"
+        >
+          <FaChevronUp />
+        </button>
       </div>
-
-      {/* Scroll Top */}
-
-      <button
-        onClick={scrollToTop}
-        className="
-          absolute
-          right-8
-          bottom-6
-          w-14
-          h-14
-          rounded-xl
-          bg-[#294b58]
-          hover:bg-cyan-500
-          transition
-          flex
-          items-center
-          justify-center
-          shadow-xl
-        "
-      >
-        <FaChevronUp className="text-2xl" />
-      </button>
-
     </footer>
   );
 }
-
-export default Footer;
