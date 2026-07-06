@@ -53,9 +53,9 @@ export const projectsData = [
 
     deployed: "Render + Vercel",
 
-    github: "https://github.com/YOUR_GITHUB_LINK",
+    github: "https://github.com/Nbharathvishal/Arivu.git",
 
-    demo: "https://YOUR_LIVE_DEMO",
+    demo: "https://arivu-aop5.vercel.app/",
 
     challenges:
       "Integrated Spring Boot APIs with React, managed backend services, and optimized database communication for better performance.",
@@ -82,9 +82,9 @@ export const projectsData = [
 
     deployed: "Render + Vercel",
 
-    github: "https://github.com/YOUR_GITHUB_LINK",
+    github: "https://github.com/Nbharathvishal/Mini-Ecommerce.git",
 
-    demo: "https://YOUR_LIVE_DEMO",
+    demo: "https://mini-ecommerce-bice.vercel.app/",
 
     challenges:
       "Implemented authentication, product management, shopping cart functionality, and integrated MongoDB with Spring Boot backend.",
@@ -109,9 +109,9 @@ export const projectsData = [
 
     deployed: "Vercel",
 
-    github: "https://github.com/YOUR_GITHUB_LINK",
+    github: "https://github.com/Nbharathvishal/Coffee-Website.git",
 
-    demo: "https://YOUR_LIVE_DEMO",
+    demo: "https://coffee-website-dxx1.vercel.app/",
 
     challenges:
       "Focused on creating a visually appealing, mobile-friendly interface with reusable React components and modern responsive design.",
