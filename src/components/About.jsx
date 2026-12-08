@@ -8,9 +8,9 @@ const fadeUp = {
 };
 
 const STATS = [
-  { icon: <FaRocket className="text-2xl" />,    value: "4+",  label: "Projects Built",   color: "text-cyan-400",   border: "hover:border-cyan-400/40",  shadow: "hover:shadow-cyan-500/10"  },
-  { icon: <FaCode className="text-2xl" />,      value: "10+", label: "Technologies",      color: "text-violet-400", border: "hover:border-violet-400/40",shadow: "hover:shadow-violet-500/10"},
-  { icon: <FaLightbulb className="text-2xl" />, value: "2+",  label: "Years Learning",    color: "text-amber-400",  border: "hover:border-amber-400/40", shadow: "hover:shadow-amber-500/10" },
+  { icon: <FaRocket className="text-2xl" />,    value: "3+",  label: "ML Projects Built",     color: "text-cyan-400",   border: "hover:border-cyan-400/40",  shadow: "hover:shadow-cyan-500/10"  },
+  { icon: <FaCode className="text-2xl" />,      value: "15+", label: "ML & Data Tools",       color: "text-violet-400", border: "hover:border-violet-400/40",shadow: "hover:shadow-violet-500/10"},
+  { icon: <FaLightbulb className="text-2xl" />, value: "2",   label: "Internships Completed", color: "text-amber-400",  border: "hover:border-amber-400/40", shadow: "hover:shadow-amber-500/10" },
 ];
 
 function Section({ children, delay = 0 }) {
@@ -56,18 +56,20 @@ export default function About() {
         {/* ── Para 1 ── */}
         <Section delay={0.1}>
           <p className="text-center text-slate-400 text-[clamp(0.95rem,1.8vw,1.1rem)] leading-[2] mb-6">
-            I am a passionate and curious developer who enjoys building practical,
-            user-focused digital experiences. I love solving problems through clean,
-            efficient code and continuously exploring new technologies to improve my skills.
+            I'm a B.E. Computer Science and Engineering graduate (2022–2026) from
+            K.S.R. College of Engineering, Tiruchengode (Anna University), based in
+            Chennai, India. I enjoy solving problems where data meets the real world —
+            from traffic signal optimization and electricity demand forecasting to fraud detection.
           </p>
         </Section>
 
         {/* ── Para 2 ── */}
         <Section delay={0.2}>
           <p className="text-center text-slate-400 text-[clamp(0.95rem,1.8vw,1.1rem)] leading-[2] mb-14">
-            Whether I'm developing web applications, working on backend systems, or learning
-            modern frameworks, I approach every project with dedication, creativity, and a
-            growth mindset — turning ideas into meaningful software solutions.
+            With internship experience as a Machine Learning Intern at GradTwin
+            (Sholinganallur, Chennai) and a Web Development Intern at Stack Queue Education
+            (Salem), I work across the full ML workflow in Python — data cleaning, EDA,
+            feature engineering, model training, and evaluation.
           </p>
         </Section>
 
@@ -94,11 +96,11 @@ export default function About() {
         <Section delay={0.4}>
           <div className="flex flex-col items-center gap-6">
             <p className="italic text-slate-500 text-[clamp(0.9rem,1.8vw,1.05rem)] text-center">
-              "Transforming ideas into digital reality."
+              "Turning messy real-world data into reliable machine learning solutions."
             </p>
             <a
-              href="/Bharath_Vishal_CV.pdf"
-              download
+              href="/DHARANI_DHARAN_ML_RESUME.pdf"
+              download="DHARANI_DHARAN_ML_RESUME.pdf"
               className="gradient-btn inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl
                 text-[#0A0F1E] font-[Space_Grotesk] font-bold text-sm tracking-wide
                 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(34,211,238,0.45)]

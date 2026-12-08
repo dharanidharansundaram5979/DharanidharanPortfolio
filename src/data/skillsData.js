@@ -1,65 +1,123 @@
 export const skillsData = {
-  Frontend: [
+  Languages: [
     {
-      name: "React",
-      icon: "⚛️",
-      desc: "Building responsive UI"
+      name: "Python",
+      icon: "🐍",
+      desc: "ML, Data & Scripting"
     },
     {
-      name: "JavaScript",
-      icon: "🟨",
-      desc: "ES6+, DOM & API"
+      name: "SQL",
+      icon: "🗃️",
+      desc: "Queries & Analytics"
     },
     {
-      name: "HTML5",
+      name: "Java",
+      icon: "☕",
+      desc: "Core Programming"
+    },
+    {
+      name: "HTML",
       icon: "🌐",
       desc: "Semantic Markup"
     },
     {
-      name: "CSS3",
+      name: "CSS",
       icon: "🎨",
-      desc: "Modern Styling"
-    },
-    {
-      name: "Tailwind CSS",
-      icon: "💨",
-      desc: "Utility First CSS"
+      desc: "Responsive Styling"
     }
   ],
 
-  Backend: [
+  "ML & Data": [
     {
-      name: "Java",
-      icon: "☕",
-      desc: "Core Java"
+      name: "NumPy",
+      icon: "🔢",
+      desc: "Numerical Computing"
     },
     {
-      name: "Spring Boot",
-      icon: "🍃",
-      desc: "REST API Development"
+      name: "Pandas",
+      icon: "🐼",
+      desc: "Data Manipulation"
     },
     {
-      name: "Spring Security",
-      icon: "🔐",
-      desc: "Authentication"
+      name: "Scikit-learn",
+      icon: "🤖",
+      desc: "ML Modeling & Pipelines"
     },
     {
-      name: "REST API",
-      icon: "🔗",
-      desc: "Backend Services"
+      name: "TensorFlow",
+      icon: "🧠",
+      desc: "Deep Learning"
+    },
+    {
+      name: "Matplotlib",
+      icon: "📊",
+      desc: "Data Visualization"
+    },
+    {
+      name: "Seaborn",
+      icon: "📈",
+      desc: "Statistical Plots"
     }
   ],
 
-  Database: [
+  Methods: [
     {
-      name: "PostgreSQL",
-      icon: "🐘",
-      desc: "Relational Database"
+      name: "Data Cleaning",
+      icon: "🧹",
+      desc: "Preprocessing & Quality"
     },
+    {
+      name: "EDA",
+      icon: "🔍",
+      desc: "Exploratory Analysis"
+    },
+    {
+      name: "Feature Engineering",
+      icon: "⚙️",
+      desc: "Signal Extraction"
+    },
+    {
+      name: "Model Evaluation",
+      icon: "📏",
+      desc: "MAE, RMSE, R², PR-AUC"
+    },
+    {
+      name: "Imbalanced Learning",
+      icon: "⚖️",
+      desc: "SMOTE & Anomaly Detection"
+    },
+    {
+      name: "Time-Series Forecasting",
+      icon: "⏱️",
+      desc: "Load & Traffic Prediction"
+    },
+    {
+      name: "Reinforcement Learning",
+      icon: "🎮",
+      desc: "Policy & Reward Agents"
+    },
+    {
+      name: "NLP Basics",
+      icon: "💬",
+      desc: "Text Processing"
+    },
+    {
+      name: "LLMs",
+      icon: "✨",
+      desc: "Large Language Models"
+    }
+  ],
+
+  Databases: [
     {
       name: "MySQL",
       icon: "🗄️",
-      desc: "SQL Database"
+      desc: "Relational Database"
+    },
+    {
+      name: "MongoDB",
+      icon: "🍃",
+      desc: "NoSQL Document Store"
     }
   ],
 
@@ -75,32 +133,14 @@ export const skillsData = {
       desc: "Repository Hosting"
     },
     {
-      name: "Linux",
-      icon: "🐧",
-      desc: "Operating System"
+      name: "Jupyter",
+      icon: "📓",
+      desc: "Notebooks & Experiments"
     },
     {
-      name: "Postman",
-      icon: "📮",
-      desc: "API Testing"
-    },
-    {
-      name: "VS Code",
-      icon: "📝",
-      desc: "Code Editor"
-    }
-  ],
-
-  Learning: [
-    {
-      name: "Docker",
-      icon: "🐳",
-      desc: "Containers"
-    },
-    {
-      name: "AWS",
-      icon: "☁️",
-      desc: "Cloud Computing"
+      name: "Streamlit",
+      icon: "🚀",
+      desc: "Interactive ML Apps"
     }
   ]
 };

@@ -62,14 +62,16 @@
 }
 
 /* ── Base ────────────────────────────────────────────────────────── */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+@layer base {
+  * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
 
-body {
-  font-family: 'Inter', sans-serif;
-  background: #0a0f1e;
-  color: #f1f5f9;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0f1e;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 }

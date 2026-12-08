@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaChevronUp, FaHeart } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaChevronUp, FaHeart } from "react-icons/fa";
 
 const NAV = [
   { label: "Home",     href: "#home"     },
@@ -9,15 +9,15 @@ const NAV = [
 ];
 
 const SOCIAL = [
-  { href: "https://www.linkedin.com/in/bharath-vishal/",  icon: <FaLinkedin />,  hoverColor: "hover:text-sky-400  hover:border-sky-400/40"  },
-  { href: "https://www.instagram.com/vishalbharath_68/",  icon: <FaInstagram />, hoverColor: "hover:text-pink-400 hover:border-pink-400/40" },
-  { href: "https://github.com/Nbharathvishal",             icon: <FaGithub />,    hoverColor: "hover:text-slate-200 hover:border-slate-400/40"},
+  { href: "https://www.linkedin.com/in/dharani-dharan-s/",                             icon: <FaLinkedin />, hoverColor: "hover:text-sky-400 hover:border-sky-400/40"    },
+  { href: "https://mail.google.com/mail/?view=cm&fs=1&to=dharanidharan5979@gmail.com", icon: <FaEnvelope />, hoverColor: "hover:text-cyan-400 hover:border-cyan-400/40"  },
+  { href: "https://github.com/dharanidharansundaram5979",                              icon: <FaGithub />,   hoverColor: "hover:text-slate-200 hover:border-slate-400/40"},
 ];
 
 const CONTACT_INFO = [
-  { icon: <FaMapMarkerAlt />, text: "Sathyamangalam, Tamil Nadu" },
-  { icon: <FaEnvelope />,     text: "vishalbharath566@gmail.com" },
-  { icon: <FaPhoneAlt />,     text: "+91 9345400025"             },
+  { icon: <FaMapMarkerAlt />, text: "Chennai, Tamil Nadu"         },
+  { icon: <FaEnvelope />,     text: "dharanidharan5979@gmail.com" },
+  { icon: <FaPhoneAlt />,     text: "+91 9488105979"              },
 ];
 
 export default function Footer() {
@@ -30,12 +30,12 @@ export default function Footer() {
 
         {/* Brand */}
         <div>
-          <a href="#home" className="font-[Space_Grotesk] font-extrabold text-xl tracking-tight text-slate-100 no-underline block mb-4">
-            Bharath Vishal<span className="text-cyan-400">.DEV</span>
+          <a href="#home" className="font-[Space_Grotesk] font-extrabold text-xl tracking-tight text-slate-100 no-underline block mb-4 whitespace-nowrap">
+            Dharani dharan S<span className="text-cyan-400">.ML</span>
           </a>
           <p className="text-slate-500 text-sm leading-[1.85] mb-6">
-            Passionate Full Stack Developer building scalable web applications using
-            Java, Spring Boot, React and modern web technologies.
+            Entry-level Machine Learning Engineer building practical ML solutions in
+            Python, Scikit-learn, TensorFlow, and modern data workflows.
           </p>
           <div className="flex gap-3">
             {SOCIAL.map(({ href, icon, hoverColor }, i) => (
@@ -86,7 +86,7 @@ export default function Footer() {
       {/* ── Bottom bar ── */}
       <div className="border-t border-cyan-500/8 px-4 sm:px-8 py-5 flex items-center justify-center relative w-full max-w-[1200px]">
         <p className="text-slate-600 text-xs sm:text-sm flex flex-wrap items-center gap-1.5 justify-center text-center">
-          © {new Date().getFullYear()} Bharath Vishal. All rights reserved. Built with
+          © {new Date().getFullYear()} Dharani dharan S. All rights reserved. Built with
           <FaHeart className="text-pink-500 text-xs" />
           and React.
         </p>

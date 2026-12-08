@@ -3,23 +3,23 @@ import { FaEnvelope, FaPhoneAlt, FaExternalLinkAlt } from "react-icons/fa";
 
 const CHANNELS = [
   {
-    href: "mailto:vishalbharath566@gmail.com",
+    href: "mailto:dharanidharan5979@gmail.com",
     iconBg: "bg-rose-500/12",
     iconColor: "text-rose-500",
     borderHover: "hover:border-rose-500/40 hover:shadow-rose-500/10",
     label: "EMAIL ME",
-    value: "vishalbharath566@gmail.com",
+    value: "dharanidharan5979@gmail.com",
     icon: <FaEnvelope />,
   },
   {
-    href: "https://wa.me/919345400025",
+    href: "https://wa.me/919488105979",
     target: "_blank",
     rel: "noopener noreferrer",
     iconBg: "bg-green-500/12",
     iconColor: "text-green-400",
     borderHover: "hover:border-green-500/40 hover:shadow-green-500/10",
     label: "CALL / WHATSAPP",
-    value: "+91 9345400025",
+    value: "+91 9488105979",
     icon: <FaPhoneAlt />,
   },
 ];

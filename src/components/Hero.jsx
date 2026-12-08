@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import profile from "../assets/images/profile.jpg";
-import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
 import { HiArrowDown } from "react-icons/hi";
 
 /* Stagger container */
@@ -18,9 +18,9 @@ const imageVariant = {
 };
 
 const SOCIALS = [
-  { href: "https://www.linkedin.com/in/bharath-vishal/",  icon: <FaLinkedin />,  hoverClass: "hover:text-sky-400 hover:border-sky-400/60",  label: "LinkedIn"  },
-  { href: "https://github.com/Nbharathvishal",             icon: <FaGithub />,    hoverClass: "hover:text-slate-100 hover:border-slate-400/60", label: "GitHub"    },
-  { href: "https://www.instagram.com/vishalbharath_68/",   icon: <FaInstagram />, hoverClass: "hover:text-pink-400 hover:border-pink-400/60",  label: "Instagram" },
+  { href: "https://www.linkedin.com/in/dharani-dharan-s/",                             icon: <FaLinkedin />, hoverClass: "hover:text-sky-400 hover:border-sky-400/60",   label: "LinkedIn" },
+  { href: "https://github.com/dharanidharansundaram5979",                              icon: <FaGithub />,   hoverClass: "hover:text-slate-100 hover:border-slate-400/60", label: "GitHub"   },
+  { href: "https://mail.google.com/mail/?view=cm&fs=1&to=dharanidharan5979@gmail.com", icon: <FaEnvelope />, hoverClass: "hover:text-cyan-400 hover:border-cyan-400/60",   label: "Email"    },
 ];
 
 export default function Hero() {
@@ -42,31 +42,29 @@ export default function Hero() {
           animate="show"
           className="flex-1 flex flex-col gap-5 lg:gap-6 items-center lg:items-start text-center lg:text-left min-w-0"
         >
-          {/* Available badge */}
-          <motion.div variants={item} className="inline-flex items-center gap-2.5 border border-green-500/30 bg-green-500/5 rounded-full px-4 py-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-green-400 flex-shrink-0 animate-pulse-dot" />
-            <span className="text-[0.72rem] font-semibold text-green-300 tracking-widest">AVAILABLE FOR OPPORTUNITIES</span>
-          </motion.div>
+          
 
           {/* Role subtitle */}
           <motion.p variants={item} className="font-[Space_Grotesk] text-xs sm:text-sm font-semibold tracking-[0.2em] text-amber-400">
-            FULL STACK DEVELOPER
+            MACHINE LEARNING ENGINEER
           </motion.p>
 
           {/* Heading */}
           <motion.h1
             variants={item}
-            className="font-[Space_Grotesk] font-extrabold text-[clamp(2.2rem,6vw,5rem)] leading-[1.06] tracking-tight text-slate-100"
+            className="font-[Space_Grotesk] font-extrabold text-[clamp(1.8rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-slate-100"
           >
             Hi, I'm
             <br />
-            <span className="gradient-text">Bharath Vishal</span>
+            <span className="gradient-text whitespace-nowrap">Dharani dharan S</span>
           </motion.h1>
 
           {/* Description */}
           <motion.p variants={item} className="text-slate-400 text-[clamp(0.9rem,1.8vw,1.05rem)] leading-[1.85] max-w-[500px]">
-            Passionate Full Stack Developer focused on clean architecture,
-            scalable systems, and modern web experiences.
+            I'm a Computer Science graduate who likes working on problems where data
+            meets the physical world: traffic, electricity demand, and fraud. Most of
+            my work is in Python, from cleaning messy data to training and evaluating
+            models for entry-level ML engineering roles.
           </motion.p>
 
           {/* Social links */}
@@ -96,8 +94,8 @@ export default function Hero() {
               View Projects
             </a>
             <a
-              href="/Bharath_Vishal_CV.pdf"
-              download
+              href="/DHARANI_DHARAN_ML_RESUME.pdf"
+              download="DHARANI_DHARAN_ML_RESUME.pdf"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-cyan-400/40 text-cyan-400 font-[Space_Grotesk] font-bold text-sm tracking-wide
                 hover:bg-cyan-400/10 hover:border-cyan-400 hover:-translate-y-0.5 transition-all duration-200"
             >
@@ -120,7 +118,7 @@ export default function Hero() {
           <div className="relative w-[clamp(200px,40vw,400px)] rounded-[28px] overflow-hidden border-2 border-cyan-400/20 shadow-[0_30px_70px_rgba(0,0,0,0.55),0_0_40px_rgba(34,211,238,0.08)] animate-float">
             <img
               src={profile}
-              alt="Bharath Vishal"
+              alt="Dharani dharan S"
               className="w-full h-auto object-cover block"
             />
           </div>

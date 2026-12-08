@@ -1,121 +1,95 @@
-import employee from "../assets/projects/Employee.png";
-import arivu from "../assets/projects/Arivu.png";
-import ecommerce from "../assets/projects/E-Commerce.png";
-import coffee from "../assets/projects/Coffee.png";
+import trafficRl from "../assets/projects/traffic-rl.svg";
+import loadForecasting from "../assets/projects/load-forecasting.svg";
+import fraudDetection from "../assets/projects/fraud-detection.svg";
 
 export const projectsData = [
   {
-    title: "Employee Management System",
+    title: "Smart Traffic Signal Control with Reinforcement Learning",
 
-    subtitle: "Full Stack HR Management Platform",
+    subtitle: "Reinforcement Learning & Traffic Forecasting",
 
     description:
-      "A modern Employee Management System built using React, TypeScript, Express.js and PostgreSQL. It enables organizations to efficiently manage employees, departments, and organizational records through a clean, responsive interface.",
+      "An RL agent that picks traffic signal phases from simulated and forecast traffic conditions. Fixed-time signals fail to adapt to real traffic, causing queues and waiting times to grow at busy junctions.",
 
     tech: [
-      "React",
-      "TypeScript",
-      "Express.js",
-      "PostgreSQL",
-      "Tailwind CSS",
+      "Python",
+      "Reinforcement Learning",
+      "Traffic Simulation",
+      "Time-Series Forecasting",
     ],
 
-    status: "Completed",
+    status: "In Progress",
 
-    deployed: "Render + Vercel",
+    deployed: "Traffic Simulation + RL Environment",
 
-    github: "https://github.com/YOUR_GITHUB_LINK",
+    github: "https://github.com/dharanidharansundaram5979?tab=repositories",
 
-    demo: "https://YOUR_LIVE_DEMO",
+    demo: "",
 
     challenges:
-      "Designed secure REST APIs, implemented authentication, connected PostgreSQL database, and built a responsive admin dashboard.",
+      "Built a simulation modeling vehicle flow, density, queue length, and waiting time across signal phases. Combined traffic features with a forecasting model to feed upcoming conditions into the RL agent's state and benchmarked against fixed-time signals.",
 
-    images: [employee],
+    images: [trafficRl],
   },
 
   {
-    title: "Arivu",
+    title: "Electricity Load Forecasting with Weather Data",
 
-    subtitle: "AI Powered Learning Platform",
+    subtitle: "Time-Series Regression & Streamlit App",
 
     description:
-      "Arivu is an AI-powered educational platform that helps users learn efficiently using intelligent recommendations and interactive learning modules.",
+      "Predicting electricity demand from historical load data and weather features including temperature, humidity, wind speed, and rainfall, served through an interactive Streamlit web application.",
 
     tech: [
-      "React",
-      "Spring Boot",
-      "PostgreSQL",
-      "Tailwind CSS",
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "XGBoost",
+      "Streamlit",
     ],
 
     status: "Completed",
 
-    deployed: "Render + Vercel",
+    deployed: "Streamlit Web App",
 
-    github: "https://github.com/Nbharathvishal/Arivu.git",
+    github: "https://github.com/dharanidharansundaram5979?tab=repositories",
 
-    demo: "https://arivu-aop5.vercel.app/",
+    demo: "",
 
     challenges:
-      "Integrated Spring Boot APIs with React, managed backend services, and optimized database communication for better performance.",
+      "Cleaned historical data, ran EDA, engineered time and weather features, and compared Linear Regression, Random Forest, Extra Trees, Gradient Boosting, and XGBoost on MAE, RMSE, and R². Serialized the preprocessing pipeline with the best model for consistent inference.",
 
-    images: [arivu],
+    images: [loadForecasting],
   },
 
   {
-    title: "Mini E-Commerce",
+    title: "Credit Card Fraud Detection on Imbalanced Data",
 
-    subtitle: "Full Stack Shopping Platform",
+    subtitle: "Imbalanced Classification & Anomaly Detection",
 
     description:
-      "A responsive e-commerce application that allows users to browse products, manage shopping carts, authenticate securely, and complete purchases through an intuitive interface.",
+      "Comparing supervised and anomaly-detection approaches when fraudulent transactions represent a tiny share of the dataset, focusing on fraud-class detection over misleading raw accuracy.",
 
     tech: [
-      "React",
-      "Spring Boot",
-      "MongoDB",
-      "Tailwind CSS",
+      "Python",
+      "Scikit-learn",
+      "imbalanced-learn (SMOTE)",
+      "Pandas",
+      "Matplotlib",
+      "Seaborn",
     ],
 
     status: "Completed",
 
-    deployed: "Render + Vercel",
+    deployed: "Jupyter Notebook / ML Pipeline",
 
-    github: "https://github.com/Nbharathvishal/Mini-Ecommerce.git",
+    github: "https://github.com/dharanidharansundaram5979?tab=repositories",
 
-    demo: "https://mini-ecommerce-bice.vercel.app/",
-
-    challenges:
-      "Implemented authentication, product management, shopping cart functionality, and integrated MongoDB with Spring Boot backend.",
-
-    images: [ecommerce],
-  },
-
-  {
-    title: "Coffee Shop Website",
-
-    subtitle: "Modern Responsive Landing Page",
-
-    description:
-      "A modern coffee shop website designed with React and Tailwind CSS featuring smooth scrolling, responsive layouts, attractive UI components, and clean user experience.",
-
-    tech: [
-      "React",
-      "Tailwind CSS",
-    ],
-
-    status: "Completed",
-
-    deployed: "Vercel",
-
-    github: "https://github.com/Nbharathvishal/Coffee-Website.git",
-
-    demo: "https://coffee-website-dxx1.vercel.app/",
+    demo: "",
 
     challenges:
-      "Focused on creating a visually appealing, mobile-friendly interface with reusable React components and modern responsive design.",
+      "Performed EDA and data-quality checks, handled severe class imbalance using SMOTE with Logistic Regression, and compared against Isolation Forest using Precision, Recall, F1-Score, Confusion Matrix, ROC-AUC, and PR-AUC.",
 
-    images: [coffee],
+    images: [fraudDetection],
   },
 ];

@@ -137,17 +137,19 @@ export default function Projects() {
                   >
                     <FaGithub /> GitHub
                   </a>
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="gradient-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
-                      text-[#0A0F1E] font-[Space_Grotesk] font-bold text-sm
-                      hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(34,211,238,0.4)]
-                      shadow-[0_4px_15px_rgba(34,211,238,0.25)] transition-all duration-200 no-underline"
-                  >
-                    <FaExternalLinkAlt /> Live Demo
-                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="gradient-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
+                        text-[#0A0F1E] font-[Space_Grotesk] font-bold text-sm
+                        hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(34,211,238,0.4)]
+                        shadow-[0_4px_15px_rgba(34,211,238,0.25)] transition-all duration-200 no-underline"
+                    >
+                      <FaExternalLinkAlt /> Live Demo
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -159,7 +161,7 @@ export default function Projects() {
                     <span key={i} className={`w-3 h-3 rounded-full ${c} opacity-80`} />
                   ))}
                   <span className="ml-2 flex-1 bg-slate-800/70 rounded-md px-3 py-1 text-[0.65rem] text-slate-600 truncate">
-                    {project.demo}
+                    {project.demo || project.github}
                   </span>
                 </div>
 
@@ -174,8 +176,8 @@ export default function Projects() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="w-full h-full object-cover block"
-                      style={{ minHeight: "220px" }}
+                      className="w-full h-full object-contain bg-[#0a0f1e] block"
+                      style={{ minHeight: "260px" }}
                     />
                   </AnimatePresence>
 

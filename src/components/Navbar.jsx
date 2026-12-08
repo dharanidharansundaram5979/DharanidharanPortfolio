@@ -59,8 +59,8 @@ export default function Navbar() {
       <div className={`max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-16 flex items-center justify-between transition-all duration-300 ${scrolled ? "h-[60px]" : "h-[72px]"}`}>
 
         {/* ── Logo ── */}
-        <a href="#home" className="font-[Space_Grotesk] font-extrabold text-xl sm:text-2xl tracking-tight text-slate-100 no-underline">
-          Bharath Vishal<span className="text-cyan-400">.DEV</span><span className="text-blue-500">.</span>
+        <a href="#home" className="font-[Space_Grotesk] font-extrabold text-lg sm:text-2xl tracking-tight text-slate-100 no-underline whitespace-nowrap">
+          Dharani dharan S<span className="text-cyan-400">.ML</span><span className="text-blue-500">.</span>
         </a>
 
         {/* ── Desktop Nav ── */}
